@@ -61,3 +61,39 @@ const handleFileChange = (event) => {
     </tbody>
   </table>
 </template>
+
+<style scoped>
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: monospace;
+}
+
+th {
+  text-align: left;
+  border-bottom: 2px solid #333;
+  padding: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+tr:hover {
+  background: #f7f7f7;
+}
+
+h1 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+/* 通帳っぽい余白 */
+table {
+  background: white;
+}
+</style>
