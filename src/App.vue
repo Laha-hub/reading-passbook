@@ -2,23 +2,11 @@
 import { ref, computed } from 'vue';
 import Papa from 'papaparse';
 
+const books = ref([]);
 const searchText = ref('');
 
-const books = [
-  {
-    title: '食欲人',
-    author: 'デイヴィッド・ローベンハイマー',
-    borrowedAt: '2026-06-06'
-  },
-  {
-    title: '嫌われる勇気',
-    author: '岸見一郎',
-    borrowedAt: '2026-06-10'
-  }
-];
-
 const filteredBooks = computed(() => {
-  return books.filter((book) =>
+  return books.value.filter((book) =>
     book.title.includes(searchText.value)
   );
 });
@@ -26,11 +14,23 @@ const filteredBooks = computed(() => {
 const handleFileChange = (event) => {
   const file = event.target.files[0];
 
-  if (!file) {
-    return;
-  }
+  if (!file) return;
 
-  console.log(file);
+  Papa.parse(file, {
+    header: false,
+    complete: (results) => {
+      const rows = results.data.slice(1); // ヘッダー除外
+
+      books.value = rows
+        .filter(row => row.length >= 5 && row[1] !== 'タイトル')
+        .map(row => ({
+          id: row[0],
+          title: row[1],
+          author: row[2],
+          borrowedAt: row[3],
+        }))
+    }
+  });
 }
 </script>
 
