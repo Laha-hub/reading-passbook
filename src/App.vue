@@ -35,65 +35,36 @@ const handleFileChange = (event) => {
 </script>
 
 <template>
-  <h1>読書通帳</h1>
+  <div class="container">
+    <h1>読書通帳</h1>
 
-  <input v-model="searchText" placeholder="タイトル検索">
+    <div class="stats-card">
+      <div class="stats-number">{{ filteredBooks.length }}</div>
+      <div class="stats-label">読書冊数</div>
+    </div>
 
-  <div>
-    <input type="file" accept=".csv" @change="handleFileChange" />
+    <div class="toolbar">
+      <input class="search-input" v-model="searchText" placeholder="タイトル検索" />
+      <label for="" class="file-upload">
+        📁 CSVを読み込む
+        <input type="file" accept=".csv" @change="handleFileChange" />
+      </label>
+    </div>
+    <table class="book-table">
+      <thead>
+        <tr>
+          <th>タイトル</th>
+          <th>著者</th>
+          <th>貸出日</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="book in filteredBooks" :key="book.title">
+          <td class="book-title">{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td class="book-date">{{ book.borrowedAt }}</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th>タイトル</th>
-        <th>著者</th>
-        <th>貸出日</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <tr v-for="book in filteredBooks" :key="book.title">
-        <td>{{ book.title }}</td>
-        <td>{{ book.author }}</td>
-        <td>{{ book.borrowedAt }}</td>
-      </tr>
-    </tbody>
-  </table>
 </template>
-
-<style scoped>
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: monospace;
-}
-
-th {
-  text-align: left;
-  border-bottom: 2px solid #333;
-  padding: 8px;
-  font-size: 12px;
-  color: #666;
-}
-
-td {
-  padding: 8px;
-  border-bottom: 1px solid #eee;
-  font-size: 13px;
-}
-
-tr:hover {
-  background: #f7f7f7;
-}
-
-h1 {
-  font-size: 18px;
-  margin-bottom: 12px;
-}
-
-/* 通帳っぽい余白 */
-table {
-  background: white;
-}
-</style>

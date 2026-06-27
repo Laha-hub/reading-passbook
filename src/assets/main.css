@@ -1,0 +1,145 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: monospace;
+}
+
+th {
+  text-align: left;
+  border-bottom: 2px solid #333;
+  padding: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+tr:hover {
+  background: #f7f7f7;
+}
+
+h1 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+/* 通帳っぽい余白 */
+table {
+  background: white;
+}
+
+body {
+  background: #f6f4ee;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  color: #2e5e4e;
+  border-bottom: 3px solid #6fa66f;
+  padding-bottom: 12px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.search-input {
+  width: 320px;
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #cfd8d3;
+  border-radius: 8px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #5f8f6d;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book-table th {
+  background: #5f8f6d;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.book-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.book-table tbody tr:hover {
+  background: #f7fbf8;
+}
+
+.book-title {
+  font-weight: 600;
+  color: #2f3b33;
+}
+
+.book-date {
+  color: #777;
+  white-space: nowrap;
+}
+
+.file-upload {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #5f8f6d;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.file-upload:hover {
+  background: #4f7a5c;
+}
+
+.file-upload input {
+  display: none;
+}
+
+.stats-card {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 16px 24px;
+  background: #eef6ef;
+  border-left: 6px solid #5f8f6d;
+  border-radius: 10px;
+}
+
+.stats-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2e5e4e;
+}
+
+.stats-label {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #666;
+}
