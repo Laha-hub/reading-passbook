@@ -1,15 +1,29 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import Papa from 'papaparse';
 
 const books = ref([]);
 const searchText = ref('');
+const displayCount = ref(20);
 
-const filteredBooks = computed(() => {
-  return books.value.filter((book) =>
-    book.title.includes(searchText.value)
-  );
-});
+const filteredBooks = computed(() =>
+  books.value.filter((book) => book.title.includes(searchText.value))
+);
+
+const displayedBooks = computed(() =>
+  filteredBooks.value.slice(0, displayCount.value)
+);
+
+const onScroll = () => {
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 200) {
+    if (displayCount.value < filteredBooks.value.length) {
+      displayCount.value += 20;
+    }
+  }
+};
+
+onMounted(() => window.addEventListener('scroll', onScroll));
+onUnmounted(() => window.removeEventListener('scroll', onScroll));
 
 // YYYY/MM/DD → YYYY年M月D日
 const formatDate = (dateStr) => {
@@ -91,7 +105,7 @@ const handleFileChange = (event) => {
           <circle cx="11" cy="11" r="8"/>
           <line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <input class="search-input" v-model="searchText" placeholder="タイトルで検索" />
+        <input class="search-input" v-model="searchText" @input="displayCount = 20" placeholder="タイトルで検索" />
       </div>
 
       <div class="stats-card">
@@ -119,7 +133,7 @@ const handleFileChange = (event) => {
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(book, index) in filteredBooks" :key="book.title">
+        <tr v-for="(book, index) in displayedBooks" :key="book.title">
           <td class="no-cell">{{ formatNo(index) }}</td>
           <td class="date-cell">{{ book.borrowedAt }}</td>
           <td class="title-cell">{{ book.title }}</td>
